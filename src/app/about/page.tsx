@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { PhoneFrame } from "@/components/phone-frame";
+import { TrustLiveVisual } from "@/components/trust-live-visual";
 import { OFFICE_ADDRESS, PLAY_STORE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -131,24 +132,23 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="relative mx-auto flex w-full max-w-[300px] justify-center sm:max-w-[340px] lg:mx-0 lg:max-w-none">
-              <div className="relative h-[300px] w-full overflow-hidden sm:h-[380px] md:h-[420px]">
-                <div className="absolute left-0 top-6 w-[48%] rotate-[-6deg] overflow-hidden rounded-[18px] border border-black/10 bg-white shadow-[0_24px_50px_rgba(0,0,0,0.18)] sm:rounded-[22px]">
-                  <Image
+            <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:mx-0 lg:max-w-none">
+              <div className="relative mx-auto h-[340px] w-full sm:h-[400px] md:h-[440px]">
+                {/* Back phone */}
+                <div className="absolute left-0 top-8 w-[58%] sm:top-10">
+                  <PhoneFrame
                     src="/app/home.jpg"
                     alt="GredoEx home wallet screen"
-                    width={390}
-                    height={844}
-                    className="h-auto w-full"
+                    className="mx-0 w-full max-w-none"
                   />
                 </div>
-                <div className="absolute right-0 top-0 w-[52%] rotate-[5deg] overflow-hidden rounded-[18px] border border-black/10 bg-white shadow-[0_28px_60px_rgba(0,0,0,0.22)] sm:rounded-[22px]">
-                  <Image
+                {/* Front phone */}
+                <div className="absolute right-0 top-0 z-10 w-[62%]">
+                  <PhoneFrame
                     src="/app/crypto.jpg"
                     alt="GredoEx crypto portfolio screen"
-                    width={390}
-                    height={844}
-                    className="h-auto w-full"
+                    className="mx-0 w-full max-w-none"
+                    priority
                   />
                 </div>
               </div>
@@ -200,7 +200,7 @@ export default function AboutPage() {
 
       {/* Trust */}
       <section className="border-y border-gx-border bg-[#050a18] px-4 py-16 md:px-8 md:py-24">
-        <div className="mx-auto grid max-w-[1080px] items-center gap-12 lg:grid-cols-[1fr_280px] lg:gap-16">
+        <div className="mx-auto grid max-w-[1080px] items-center gap-10 lg:grid-cols-[1fr_minmax(260px,340px)] lg:gap-16">
           <div>
             <p className="font-display text-xs font-medium uppercase tracking-[0.18em] text-white/40">
               Trust
@@ -215,14 +215,8 @@ export default function AboutPage() {
               when something needs a human.
             </p>
           </div>
-          <div className="mx-auto w-[200px] overflow-hidden rounded-[28px] border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.45)] lg:mx-0 lg:w-full">
-            <Image
-              src="/app/trade.jpg"
-              alt="GredoEx trade confirmation screen"
-              width={390}
-              height={844}
-              className="h-auto w-full"
-            />
+          <div className="mx-auto w-full max-w-[320px] lg:mx-0 lg:max-w-none">
+            <TrustLiveVisual className="min-h-[360px]" />
           </div>
         </div>
       </section>

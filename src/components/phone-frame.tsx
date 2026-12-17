@@ -43,11 +43,6 @@ export function PhoneFrame({ src, alt, className, priority }: PhoneFrameProps) {
             className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] ring-1 ring-inset ring-white/10"
           />
 
-          {/* Dynamic Island */}
-          <div className="absolute left-1/2 top-[10px] z-30 h-[22px] w-[82px] -translate-x-1/2 rounded-full bg-black shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] sm:h-[24px] sm:w-[88px]">
-            <span className="absolute right-[16px] top-1/2 h-[7px] w-[7px] -translate-y-1/2 rounded-full bg-[#1a1a1c] ring-1 ring-white/10" />
-          </div>
-
           <Image
             src={src}
             alt={alt}
