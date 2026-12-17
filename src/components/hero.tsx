@@ -74,7 +74,8 @@ export function Hero() {
                 className="max-w-[16ch] font-display text-[clamp(1.9rem,7vw,3.75rem)] font-semibold leading-[1.08] text-white"
               >
                 Instant fiat.{" "}
-                <span className="text-gx-green">Crypto swaps</span>. Quick bills.
+                <span className="whitespace-nowrap text-gx-green">Crypto swaps</span>.
+                Quick bills.
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 14 }}

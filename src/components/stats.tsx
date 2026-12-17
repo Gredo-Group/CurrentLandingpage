@@ -57,10 +57,9 @@ const STATS = [
 ] as const;
 
 const CELL: Record<(typeof STATS)[number]["id"], string> = {
-  wallets:
-    "col-span-2 row-span-2 min-h-[240px] sm:min-h-[300px] lg:min-h-0",
-  bills: "col-span-1 min-h-[140px] sm:min-h-[150px]",
-  markets: "col-span-1 min-h-[140px] sm:min-h-[150px]",
+  wallets: "col-span-2 min-h-[200px] sm:min-h-[240px] lg:col-span-2 lg:row-span-2 lg:min-h-0",
+  bills: "col-span-1 min-h-[140px] sm:min-h-[150px] lg:col-span-1",
+  markets: "col-span-1 min-h-[140px] sm:min-h-[150px] lg:col-span-1",
   gifts: "col-span-2 min-h-[140px] sm:min-h-[150px] lg:col-span-2",
 };
 
@@ -101,10 +100,6 @@ export function Stats() {
                 className={cn(
                   "flex flex-col justify-between rounded-[20px] bg-black p-4 text-white sm:rounded-t-[28px] sm:rounded-b-[18px] sm:p-5 md:p-6",
                   CELL[stat.id],
-                  featured && "lg:col-span-2 lg:row-span-2",
-                  stat.id === "bills" && "lg:col-span-1",
-                  stat.id === "markets" && "lg:col-span-1",
-                  stat.id === "gifts" && "lg:col-span-2",
                 )}
               >
                 <p className="font-display text-xs text-white/55 sm:text-sm">
