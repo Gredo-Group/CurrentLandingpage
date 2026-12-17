@@ -6,49 +6,22 @@ import { cn } from "@/lib/cn";
 function WalletGraphic({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 160 100" className={className} fill="none" aria-hidden>
-      <rect
-        x="18"
-        y="28"
-        width="104"
-        height="58"
-        rx="12"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
+      <rect x="22" y="30" width="96" height="52" rx="14" fill="currentColor" opacity="0.12" />
+      <rect x="22" y="30" width="96" height="52" rx="14" stroke="currentColor" strokeWidth="2" />
+      <path d="M22 48h96" stroke="currentColor" strokeWidth="2" opacity="0.35" />
+      <rect x="78" y="54" width="30" height="14" rx="7" fill="currentColor" opacity="0.18" />
+      <rect x="78" y="54" width="30" height="14" rx="7" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="94" cy="61" r="3.2" fill="#13DC66" />
+      <circle cx="128" cy="36" r="18" fill="#13DC66" />
       <path
-        d="M18 46h104"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        opacity="0.55"
-      />
-      <rect
-        x="78"
-        y="52"
-        width="34"
-        height="18"
-        rx="9"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <circle cx="96" cy="61" r="3.5" fill="currentColor" />
-      <circle cx="118" cy="34" r="16" fill="#0a0e17" stroke="currentColor" strokeWidth="1.5" />
-      <path
-        d="M112 34h12M118 28v12"
-        stroke="#13DC66"
-        strokeWidth="1.8"
+        d="M121 36h14M128 29v14"
+        stroke="#0a0e17"
+        strokeWidth="2.4"
         strokeLinecap="round"
       />
-      <text
-        x="48"
-        y="72"
-        fill="currentColor"
-        opacity="0.7"
-        fontSize="11"
-        fontFamily="ui-sans-serif, system-ui"
-        fontWeight="600"
-      >
-        ₦ $ £
-      </text>
+      <circle cx="40" cy="66" r="5" fill="currentColor" opacity="0.55" />
+      <circle cx="54" cy="66" r="5" fill="currentColor" opacity="0.35" />
+      <circle cx="68" cy="66" r="5" fill="currentColor" opacity="0.2" />
     </svg>
   );
 }
@@ -56,38 +29,25 @@ function WalletGraphic({ className }: { className?: string }) {
 function BillsGraphic({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 80" className={className} fill="none" aria-hidden>
-      {/* Phone */}
-      <rect
-        x="28"
-        y="12"
-        width="36"
-        height="56"
-        rx="8"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path d="M40 60h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="46" cy="34" r="7" stroke="#13DC66" strokeWidth="1.5" />
+      <rect x="18" y="10" width="38" height="60" rx="10" fill="currentColor" opacity="0.12" />
+      <rect x="18" y="10" width="38" height="60" rx="10" stroke="currentColor" strokeWidth="2" />
+      <rect x="28" y="16" width="18" height="3" rx="1.5" fill="currentColor" opacity="0.35" />
+      <circle cx="37" cy="36" r="10" fill="#13DC66" opacity="0.2" />
       <path
-        d="M46 30v8M42 34h8"
-        stroke="#13DC66"
-        strokeWidth="1.4"
+        d="M37 29c-5.5 0-10 3.2-10 7.2 0 2.6 1.7 4.9 4.3 6.2v4.1h11.4v-4.1c2.6-1.3 4.3-3.6 4.3-6.2 0-4-4.5-7.2-10-7.2Z"
+        fill="#13DC66"
+      />
+      <path d="M32 62h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path
+        d="M72 14 58 40h11l-5 26 20-32H71l1-20Z"
+        fill="#13DC66"
+      />
+      <path
+        d="M88 54c5-5 5-13 0-18M96 60c9-9 9-23 0-32"
+        stroke="currentColor"
+        strokeWidth="2"
         strokeLinecap="round"
-      />
-      {/* Bolt / power */}
-      <path
-        d="M78 18 66 40h10l-4 22 16-28H76l2-16Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      {/* Signal waves */}
-      <path
-        d="M86 58c4-4 4-10 0-14M92 62c7-7 7-17 0-24"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        opacity="0.7"
+        opacity="0.55"
       />
     </svg>
   );
@@ -96,32 +56,27 @@ function BillsGraphic({ className }: { className?: string }) {
 function MarketsGraphic({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 80" className={className} fill="none" aria-hidden>
-      {/* BTC coin */}
-      <circle cx="42" cy="40" r="22" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="42" cy="40" r="16" stroke="#13DC66" strokeWidth="1.4" opacity="0.9" />
+      <circle cx="38" cy="40" r="24" fill="currentColor" opacity="0.12" />
+      <circle cx="38" cy="40" r="24" stroke="currentColor" strokeWidth="2" />
+      <circle cx="38" cy="40" r="17" fill="#13DC66" />
       <path
-        d="M38 28v24M46 28v24M36 34h12.5c3.2 0 5.5 1.6 5.5 4.2S51.7 42 48.5 42H36m0 0h13c3.4 0 5.8 1.7 5.8 4.5S52.4 51 49 51H36"
-        stroke="currentColor"
-        strokeWidth="1.55"
+        d="M34 27.5v25M42 27.5v25M32 33.5h11c2.8 0 4.8 1.4 4.8 3.7s-2 3.7-4.8 3.7H32m0 0h11.5c3 0 5.2 1.5 5.2 4s-2.2 4-5.2 4H32"
+        stroke="#0a0e17"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Chart */}
+      <path d="M72 58V36" stroke="currentColor" strokeWidth="5" strokeLinecap="round" opacity="0.25" />
+      <path d="M84 58V24" stroke="currentColor" strokeWidth="5" strokeLinecap="round" opacity="0.4" />
+      <path d="M96 58V42" stroke="currentColor" strokeWidth="5" strokeLinecap="round" opacity="0.25" />
       <path
-        d="M72 54 V38 M84 54 V28 M96 54 V44"
-        stroke="currentColor"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        opacity="0.35"
-      />
-      <path
-        d="M72 40l12-14 12 10"
+        d="M70 40l14-16 14 12"
         stroke="#13DC66"
-        strokeWidth="1.7"
+        strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="96" cy="36" r="2.5" fill="#13DC66" />
+      <circle cx="98" cy="36" r="3.5" fill="#13DC66" />
     </svg>
   );
 }
@@ -129,35 +84,18 @@ function MarketsGraphic({ className }: { className?: string }) {
 function GiftsGraphic({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 80" className={className} fill="none" aria-hidden>
-      <rect
-        x="24"
-        y="36"
-        width="72"
-        height="34"
-        rx="8"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path d="M24 48h72" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M60 36v34" stroke="currentColor" strokeWidth="1.5" />
-      {/* Lid */}
-      <rect
-        x="20"
-        y="26"
-        width="80"
-        height="12"
-        rx="4"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      {/* Bow */}
+      <rect x="22" y="38" width="76" height="32" rx="8" fill="currentColor" opacity="0.12" />
+      <rect x="22" y="38" width="76" height="32" rx="8" stroke="currentColor" strokeWidth="2" />
+      <rect x="18" y="28" width="84" height="12" rx="4" fill="currentColor" opacity="0.2" />
+      <rect x="18" y="28" width="84" height="12" rx="4" stroke="currentColor" strokeWidth="2" />
+      <path d="M60 28v42" stroke="currentColor" strokeWidth="2.2" />
+      <path d="M22 48h76" stroke="currentColor" strokeWidth="2" opacity="0.35" />
       <path
-        d="M60 26c-8-12-20-12-20-4 0 6 10 8 20 12 10-4 20-6 20-12 0-8-12-8-20 4Z"
-        stroke="#13DC66"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
+        d="M60 28C52 14 40 12 36 18c-3 5 4 9 12 11 4 1 8 1 12-1 8-2 15-6 12-11-4-6-16-4-24 11Z"
+        fill="#13DC66"
       />
-      <circle cx="60" cy="30" r="3" fill="#13DC66" />
+      <circle cx="60" cy="28" r="4" fill="#0a0e17" />
+      <circle cx="60" cy="28" r="2.2" fill="#13DC66" />
     </svg>
   );
 }

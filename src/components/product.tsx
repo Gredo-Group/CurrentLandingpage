@@ -174,7 +174,7 @@ export function Product() {
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.06] via-transparent to-black/35" />
                     <div className="pointer-events-none absolute -left-20 top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-gx-green/15 blur-3xl" />
 
-                    <div className="relative z-10 grid h-full w-full min-w-0 grid-rows-[auto_1fr] gap-3 overflow-hidden p-4 pb-0 sm:p-5 sm:pb-0 lg:grid-cols-[1.05fr_1fr] lg:grid-rows-1 lg:gap-6 lg:p-8 lg:pb-0">
+                    <div className="relative z-10 grid h-full w-full min-w-0 grid-rows-[auto_1fr] gap-2 overflow-hidden p-3 pb-0 sm:gap-3 sm:p-5 sm:pb-0 lg:grid-cols-[1.05fr_1fr] lg:grid-rows-1 lg:gap-6 lg:p-8 lg:pb-0">
                       <div className="relative min-w-0 lg:order-2 lg:self-center lg:pb-8">
                         <div className="flex items-center justify-between gap-3">
                           <p className="font-display text-2xl font-bold tabular-nums text-white/20 sm:text-4xl">

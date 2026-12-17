@@ -76,7 +76,7 @@ export function BillsLiveVisual({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative flex h-full w-full items-center justify-center px-2 py-3 sm:px-4 sm:py-4",
+        "relative flex h-full w-full min-w-0 items-center justify-center px-0 py-2 sm:px-3 sm:py-4",
         className,
       )}
     >
@@ -85,7 +85,7 @@ export function BillsLiveVisual({ className }: { className?: string }) {
         className="pointer-events-none absolute inset-[12%] rounded-full bg-gx-green/10 blur-3xl"
       />
 
-      <div className="relative w-full max-w-[300px] overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.06] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.35)] backdrop-blur-md sm:max-w-[340px] sm:rounded-[26px] sm:p-5">
+      <div className="relative w-full max-w-full overflow-hidden rounded-[18px] border border-white/10 bg-white/[0.06] p-3 shadow-[0_24px_60px_rgba(0,0,0,0.35)] backdrop-blur-md sm:max-w-[300px] sm:rounded-[26px] sm:p-5">
         <div className="flex items-center justify-center gap-2.5 sm:gap-3">
           {SERVICES.map((service, i) => (
             <motion.div
