@@ -120,7 +120,6 @@ export function MarketsMarquee() {
   const [stables, setStables] = useState<Chip[]>(FALLBACK_STABLE);
   const [fiat, setFiat] = useState<Chip[]>([]);
   const [live, setLive] = useState(false);
-  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -133,13 +132,11 @@ export function MarketsMarquee() {
           crypto?: Chip[];
           stables?: Chip[];
           fiat?: Chip[];
-          updatedAt?: string;
         };
         if (cancelled) return;
         if (data.crypto?.length) setCrypto(data.crypto);
         if (data.stables?.length) setStables(data.stables);
         if (data.fiat?.length) setFiat(data.fiat);
-        if (data.updatedAt) setUpdatedAt(data.updatedAt);
         setLive(true);
       } catch {
         // keep fallbacks
@@ -192,11 +189,6 @@ export function MarketsMarquee() {
             </button>
           ))}
         </div>
-        {updatedAt ? (
-          <p className="mt-3 text-xs text-gx-muted">
-            Updated {new Date(updatedAt).toLocaleTimeString()} · refreshes ~45s
-          </p>
-        ) : null}
       </div>
 
       <div className="mt-10 space-y-3 md:mt-12 md:space-y-4">
