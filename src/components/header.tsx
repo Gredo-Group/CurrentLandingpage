@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { PLAY_STORE_URL } from "@/lib/site";
@@ -46,7 +47,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-gx-bg/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 md:px-8">
-        <a href="/#home" className="flex items-center gap-2">
+        <Link href="/#home" className="flex items-center gap-2">
           <Image
             src="/logo-dark.png"
             alt="GredoEx"
@@ -54,17 +55,17 @@ export function Header() {
             height={36}
             className="h-8 w-auto"
           />
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-7 lg:flex">
           {LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="font-display text-[15px] font-medium text-black/80 transition hover:text-black"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
 
           <div ref={companyRef} className="relative">
@@ -98,7 +99,7 @@ export function Header() {
               )}
             >
               {COMPANY_LINKS.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   role="menuitem"
@@ -106,7 +107,7 @@ export function Header() {
                   className="block rounded-xl px-3.5 py-2.5 font-display text-[14px] font-medium text-black/75 transition hover:bg-[#f4f6fa] hover:text-black"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -137,14 +138,14 @@ export function Header() {
         <div className="border-t border-gx-border bg-white px-5 py-4 lg:hidden">
           <div className="flex flex-col gap-1">
             {LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="rounded-xl px-2 py-2.5 font-display text-base font-medium"
                 onClick={() => setOpen(false)}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
 
             <button
@@ -164,14 +165,14 @@ export function Header() {
             {mobileCompanyOpen ? (
               <div className="mb-1 ml-2 space-y-0.5 border-l border-gx-border pl-3">
                 {COMPANY_LINKS.map((link) => (
-                  <a
+                  <Link
                     key={link.href}
                     href={link.href}
                     className="block rounded-lg px-2 py-2 text-[15px] font-medium text-black/70"
                     onClick={() => setOpen(false)}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 ))}
               </div>
             ) : null}
