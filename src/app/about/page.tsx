@@ -68,7 +68,7 @@ export default function AboutPage() {
           <p className="font-display text-xs font-medium uppercase tracking-[0.2em] text-white/40">
             About GredoEx
           </p>
-          <h1 className="mt-5 max-w-[16ch] font-display text-[2.35rem] font-semibold leading-[1.08] tracking-tight text-white md:text-6xl md:leading-[1.05]">
+          <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(1.85rem,6vw,3.75rem)] font-semibold leading-[1.08] tracking-tight text-white md:leading-[1.05]">
             One wallet for money that moves across rails
           </h1>
           <p className="mt-6 max-w-[54ch] text-base leading-relaxed text-white/55 md:text-lg">
@@ -131,9 +131,9 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="relative mx-auto flex w-full max-w-[340px] justify-center lg:mx-0 lg:max-w-none">
-              <div className="relative h-[380px] w-full sm:h-[420px]">
-                <div className="absolute left-0 top-6 w-[48%] rotate-[-6deg] overflow-hidden rounded-[22px] border border-black/10 bg-white shadow-[0_24px_50px_rgba(0,0,0,0.18)]">
+            <div className="relative mx-auto flex w-full max-w-[300px] justify-center sm:max-w-[340px] lg:mx-0 lg:max-w-none">
+              <div className="relative h-[300px] w-full overflow-hidden sm:h-[380px] md:h-[420px]">
+                <div className="absolute left-0 top-6 w-[48%] rotate-[-6deg] overflow-hidden rounded-[18px] border border-black/10 bg-white shadow-[0_24px_50px_rgba(0,0,0,0.18)] sm:rounded-[22px]">
                   <Image
                     src="/app/home.jpg"
                     alt="GredoEx home wallet screen"
@@ -142,7 +142,7 @@ export default function AboutPage() {
                     className="h-auto w-full"
                   />
                 </div>
-                <div className="absolute right-0 top-0 w-[52%] rotate-[5deg] overflow-hidden rounded-[22px] border border-black/10 bg-white shadow-[0_28px_60px_rgba(0,0,0,0.22)]">
+                <div className="absolute right-0 top-0 w-[52%] rotate-[5deg] overflow-hidden rounded-[18px] border border-black/10 bg-white shadow-[0_28px_60px_rgba(0,0,0,0.22)] sm:rounded-[22px]">
                   <Image
                     src="/app/crypto.jpg"
                     alt="GredoEx crypto portfolio screen"
@@ -262,18 +262,18 @@ export default function AboutPage() {
               with an account.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
             <a
               href={PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-white px-6 py-3 font-display text-sm font-semibold text-black transition hover:bg-white/90"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 font-display text-sm font-semibold text-black transition hover:bg-white/90"
             >
               Get on Google Play
             </a>
             <Link
               href="/contact"
-              className="rounded-full border border-white/25 px-6 py-3 font-display text-sm font-semibold text-white transition hover:bg-white/5"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 px-6 py-3 font-display text-sm font-semibold text-white transition hover:bg-white/5"
             >
               Contact us
             </Link>

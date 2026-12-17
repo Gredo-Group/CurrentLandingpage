@@ -133,7 +133,7 @@ function PhoneStage({
       />
 
       {/* Phone — airtime float is anchored here so it spans the device */}
-      <div className="relative z-[1] mx-auto w-[280px] sm:mx-0 sm:w-[310px] md:w-[340px] lg:w-[360px]">
+      <div className="relative z-[1] mx-auto w-[200px] sm:w-[260px] md:w-[300px] lg:mx-0 lg:w-[360px]">
         <div
           aria-hidden
           className="absolute inset-8 -z-10 rounded-full bg-black/55 blur-3xl"
@@ -148,7 +148,7 @@ function PhoneStage({
         {isActivity ? (
           <motion.div
             aria-hidden
-            className="absolute left-[6%] top-[42%] z-20 w-[105%] sm:left-[8%] sm:top-[30%] sm:w-[85%]"
+            className="absolute left-[4%] top-[38%] z-20 w-[108%] sm:left-[8%] sm:top-[30%] sm:w-[85%]"
             initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.94 }}
             whileInView={
               reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }
@@ -215,7 +215,7 @@ function PhoneStage({
       {!isActivity ? (
         <motion.div
           aria-hidden
-          className="absolute left-[40%] top-[30%] z-[2] w-[210px] sm:left-[44%] sm:top-[32%] sm:w-[230px] md:w-[248px]"
+          className="absolute left-[36%] top-[28%] z-[2] w-[170px] sm:left-[44%] sm:top-[32%] sm:w-[230px] md:w-[248px]"
           initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.94 }}
           whileInView={
             reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }
@@ -273,21 +273,21 @@ function StackRail({ total }: { total: number }) {
   });
 
   return (
-    <div className="pointer-events-none sticky top-0 z-50 bg-[#0a0e17]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3.5 md:px-6">
-        <div className="flex items-center gap-3 font-display text-white/45">
+    <div className="pointer-events-none sticky top-[60px] z-40 bg-[#0a0e17]/95 backdrop-blur-md sm:top-[68px]">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-3.5">
+        <div className="flex min-w-0 items-center gap-2 font-display text-white/45 sm:gap-3">
           <motion.b
             key={active}
             initial={{ opacity: 0.35, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[22px] font-semibold tabular-nums text-white"
+            className="text-[18px] font-semibold tabular-nums text-white sm:text-[22px]"
           >
             {String(active + 1).padStart(2, "0")}
           </motion.b>
-          <span className="text-xs tracking-[0.14em]">
+          <span className="shrink-0 text-[11px] tracking-[0.14em] sm:text-xs">
             / {String(total).padStart(2, "0")}
           </span>
-          <span className="relative ml-2 hidden h-0.5 w-[88px] overflow-hidden rounded-full bg-white/15 sm:block">
+          <span className="relative ml-1 h-0.5 w-[56px] overflow-hidden rounded-full bg-white/15 sm:ml-2 sm:w-[88px]">
             <motion.span
               className="absolute inset-y-0 left-0 block h-full w-full origin-left rounded-full bg-gx-green"
               style={{
@@ -300,7 +300,7 @@ function StackRail({ total }: { total: number }) {
           href={PLAY_STORE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="pointer-events-auto rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-display text-xs font-semibold text-white/90 transition hover:bg-white/10"
+          className="pointer-events-auto shrink-0 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-display text-[11px] font-semibold text-white/90 transition hover:bg-white/10 sm:px-3.5 sm:text-xs"
         >
           Get the app
         </a>
@@ -313,13 +313,13 @@ export function Product() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="product" className="bg-[#0a0e17] pb-0 pt-14 md:pt-20">
+    <section id="product" className="bg-[#0a0e17] pb-0 pt-12 md:pt-20">
       <div className="mx-auto max-w-[1200px] px-4 md:px-6">
         <div className="max-w-2xl">
           <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-gx-green">
             Why GredoEx?
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white md:text-5xl">
+          <h2 className="mt-3 font-display text-[clamp(1.75rem,4.5vw,3rem)] font-semibold tracking-tight text-white">
             Built for how you move money
           </h2>
           <p className="mt-3 max-w-[42ch] text-[15px] leading-relaxed text-white/55 md:text-base">
@@ -348,22 +348,22 @@ export function Product() {
                 reduceMotion
                   ? "h-auto"
                   : isLast
-                    ? "h-[calc(420px+4.5rem)] sm:h-[calc(440px+4.5rem)]"
-                    : "h-[64vh] sm:h-[66vh]",
+                    ? "h-[calc(380px+4.5rem)] sm:h-[calc(420px+4.5rem)] lg:h-[calc(440px+4.5rem)]"
+                    : "h-[70vh] sm:h-[66vh]",
               )}
             >
               <div
                 className={cn(
-                  "mx-auto max-w-[1200px] px-4 md:px-6",
+                  "mx-auto max-w-[1200px] px-3 sm:px-4 md:px-6",
                   isLast && "pb-0",
                 )}
               >
                 <div
                   className={cn(
-                    "relative flex w-full overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#111827] sm:rounded-[2rem]",
+                    "relative flex w-full overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#111827] sm:rounded-[1.75rem] lg:rounded-[2rem]",
                     reduceMotion
                       ? "min-h-[320px]"
-                      : "h-[400px] sm:h-[420px] lg:h-[440px]",
+                      : "h-[380px] sm:h-[420px] lg:h-[440px]",
                   )}
                 >
                   {/* Faded basement / depth wash */}
@@ -371,7 +371,7 @@ export function Product() {
                   <div className="pointer-events-none absolute -left-20 top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-gx-green/15 blur-3xl" />
                   <div className="pointer-events-none absolute -right-16 bottom-0 h-48 w-48 rounded-full bg-sky-500/10 blur-3xl" />
 
-                  <div className="relative z-10 grid h-full w-full items-start gap-5 overflow-hidden p-6 pb-0 sm:gap-6 sm:p-8 sm:pb-0 lg:grid-cols-[1.1fr_1fr] lg:gap-6 lg:p-10 lg:pb-0">
+                  <div className="relative z-10 grid h-full w-full min-w-0 grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] items-start gap-2 overflow-hidden p-3 pb-0 sm:gap-5 sm:p-6 sm:pb-0 lg:grid-cols-[1.1fr_1fr] lg:gap-6 lg:p-10 lg:pb-0">
                     <PhoneStage
                       shot={card.shot}
                       alt={card.alt}
@@ -380,23 +380,22 @@ export function Product() {
                       reduceMotion={reduceMotion}
                     />
 
-                    {/* Description */}
-                    <div className="relative max-w-xl self-center pb-8 sm:pb-9 lg:pb-10">
-                      <div className="flex items-start justify-between gap-4">
-                        <p className="font-display text-4xl font-bold tabular-nums text-white/20 sm:text-5xl">
+                    <div className="relative max-w-xl min-w-0 self-center pb-6 sm:pb-8 lg:pb-10">
+                      <div className="flex items-start justify-between gap-2 sm:gap-4">
+                        <p className="font-display text-2xl font-bold tabular-nums text-white/20 sm:text-4xl lg:text-5xl">
                           {String(index + 1).padStart(2, "0")}
                         </p>
-                        <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/85 backdrop-blur-sm">
+                        <span className="rounded-full border border-white/15 bg-white/10 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/85 backdrop-blur-sm sm:px-3 sm:py-1.5 sm:text-[11px]">
                           {card.badge}
                         </span>
                       </div>
-                      <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:mt-4 sm:text-3xl lg:text-[2.15rem] lg:leading-tight">
+                      <h3 className="mt-2 font-display text-[clamp(1.05rem,3.4vw,2.15rem)] font-semibold tracking-tight text-white sm:mt-4 lg:leading-tight">
                         {card.title}
                       </h3>
-                      <p className="mt-3 max-w-md text-sm leading-relaxed text-white/65 sm:text-base">
+                      <p className="mt-2 line-clamp-4 max-w-md text-[12px] leading-relaxed text-white/65 sm:mt-3 sm:line-clamp-none sm:text-sm md:text-base">
                         {card.body}
                       </p>
-                      <ul className="mt-4 space-y-2 sm:mt-5">
+                      <ul className="mt-3 hidden space-y-2 sm:mt-5 md:block">
                         {card.points.map((point) => (
                           <li
                             key={point}
@@ -410,7 +409,6 @@ export function Product() {
                     </div>
                   </div>
 
-                  {/* Soft floor wash — keep clear of copy */}
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/35 to-transparent" />
                 </div>
               </div>

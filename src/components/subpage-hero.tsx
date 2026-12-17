@@ -19,7 +19,7 @@ export function SubpageHero({
   return (
     <section
       className={cn(
-        "relative overflow-hidden bg-[#050a18] px-4 pb-14 pt-12 md:px-8 md:pb-16 md:pt-16",
+        "relative overflow-hidden bg-[#050a18] px-4 pb-12 pt-10 sm:pb-14 sm:pt-12 md:px-8 md:pb-16 md:pt-16",
         className,
       )}
     >
@@ -38,10 +38,10 @@ export function SubpageHero({
         >
           ← Back to home
         </Link>
-        <p className="mt-6 inline-flex rounded-full border border-gx-green/30 bg-gx-green/10 px-3 py-1 font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-gx-green">
+        <p className="mt-5 inline-flex rounded-full border border-gx-green/30 bg-gx-green/10 px-3 py-1 font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-gx-green sm:mt-6">
           {badge}
         </p>
-        <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-white md:text-5xl">
+        <h1 className="mt-4 font-display text-[clamp(1.75rem,6vw,3rem)] font-semibold tracking-tight text-white">
           {title}
           {titleAccent ? (
             <>
@@ -51,7 +51,7 @@ export function SubpageHero({
           ) : null}
         </h1>
         {lead ? (
-          <p className="mx-auto mt-4 max-w-[48ch] text-[15px] leading-relaxed text-white/65 md:text-base">
+          <p className="mx-auto mt-4 max-w-[48ch] px-1 text-[15px] leading-relaxed text-white/65 md:text-base">
             {lead}
           </p>
         ) : null}

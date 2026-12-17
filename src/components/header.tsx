@@ -34,7 +34,10 @@ export function Header() {
       }
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setCompanyOpen(false);
+      if (e.key !== "Escape") return;
+      setCompanyOpen(false);
+      setOpen(false);
+      setMobileCompanyOpen(false);
     }
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKey);
@@ -44,16 +47,43 @@ export function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    window.__gredoLenis?.stop();
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.__gredoLenis?.start();
+    };
+    // Lenis is typed on Window in smooth-scroll.tsx
+  }, [open]);
+
+  useEffect(() => {
+    function onResize() {
+      if (window.matchMedia("(min-width: 1024px)").matches) {
+        setOpen(false);
+        setMobileCompanyOpen(false);
+      }
+    }
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
   return (
     <header className="sticky top-0 z-50 bg-gx-bg/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 md:px-8">
-        <Link href="/#home" className="flex items-center gap-2">
+      <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-3.5 sm:px-5 md:px-8 md:py-4">
+        <Link href="/#home" className="flex min-w-0 shrink items-center gap-2">
           <Image
             src="/logo-dark.png"
             alt="GredoEx"
             width={128}
             height={36}
-            className="h-8 w-auto"
+            className="h-7 w-auto sm:h-8"
+            priority
           />
         </Link>
 
@@ -113,35 +143,36 @@ export function Header() {
           </div>
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="flex items-center gap-2 sm:gap-3">
           <a
             href={PLAY_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-black px-5 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-black/85"
+            className="hidden rounded-full bg-black px-5 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-black/85 lg:inline-flex"
           >
             Get on Google Play
           </a>
-        </div>
 
-        <button
-          type="button"
-          className="grid h-10 w-10 place-items-center rounded-full border border-gx-border bg-white lg:hidden"
-          aria-label="Menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
+          <button
+            type="button"
+            className="grid h-10 w-10 place-items-center rounded-full border border-gx-border bg-white lg:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </div>
 
       {open ? (
-        <div className="border-t border-gx-border bg-white px-5 py-4 lg:hidden">
-          <div className="flex flex-col gap-1">
+        <div className="fixed inset-x-0 bottom-0 top-[60px] z-40 overflow-y-auto overscroll-contain border-t border-gx-border bg-white sm:top-[68px] lg:hidden">
+          <div className="flex min-h-full flex-col gap-1 px-4 py-5 sm:px-5">
             {LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-xl px-2 py-2.5 font-display text-base font-medium"
+                className="rounded-xl px-3 py-3 font-display text-base font-medium"
                 onClick={() => setOpen(false)}
               >
                 {link.label}
@@ -151,7 +182,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMobileCompanyOpen((v) => !v)}
-              className="flex items-center justify-between rounded-xl px-2 py-2.5 font-display text-base font-medium"
+              className="flex items-center justify-between rounded-xl px-3 py-3 font-display text-base font-medium"
             >
               Company
               <ChevronDown
@@ -163,12 +194,12 @@ export function Header() {
               />
             </button>
             {mobileCompanyOpen ? (
-              <div className="mb-1 ml-2 space-y-0.5 border-l border-gx-border pl-3">
+              <div className="mb-1 ml-3 space-y-0.5 border-l border-gx-border pl-3">
                 {COMPANY_LINKS.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="block rounded-lg px-2 py-2 text-[15px] font-medium text-black/70"
+                    className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-black/70"
                     onClick={() => setOpen(false)}
                   >
                     {link.label}
@@ -181,7 +212,8 @@ export function Header() {
               href={PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 rounded-full bg-black px-5 py-3 text-center font-display text-sm font-semibold text-white"
+              className="mt-4 rounded-full bg-black px-5 py-3.5 text-center font-display text-sm font-semibold text-white"
+              onClick={() => setOpen(false)}
             >
               Get on Google Play
             </a>

@@ -3,6 +3,12 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 
+declare global {
+  interface Window {
+    __gredoLenis?: Lenis;
+  }
+}
+
 /** Site-wide smooth scroll — Lenis is the current standard for marketing sites. */
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
@@ -17,6 +23,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       smoothWheel: true,
       touchMultiplier: 1.4,
     });
+    window.__gredoLenis = lenis;
 
     let frame = 0;
     const raf = (time: number) => {
@@ -27,6 +34,9 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
 
     return () => {
       cancelAnimationFrame(frame);
+      if (window.__gredoLenis === lenis) {
+        delete window.__gredoLenis;
+      }
       lenis.destroy();
     };
   }, []);

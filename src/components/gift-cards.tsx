@@ -97,7 +97,7 @@ function GiftCardTile({
 }) {
   return (
     <motion.div
-      className="absolute w-[148px] sm:w-[168px] md:w-[186px]"
+      className="absolute w-[108px] sm:w-[148px] md:w-[168px] lg:w-[186px]"
       style={{
         left: brand.x,
         top: brand.y,
@@ -163,16 +163,16 @@ export function GiftCards() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="gift-cards" className="bg-[#e6eaf1] px-4 py-16 md:px-8 md:py-24">
+    <section id="gift-cards" className="bg-[#e6eaf1] px-3 py-12 sm:px-4 sm:py-16 md:px-8 md:py-24">
       <div className="mx-auto max-w-[1200px]">
-        <div className="overflow-hidden rounded-[28px] border border-black/[0.04] bg-[#0a0e17] shadow-[0_24px_80px_rgba(15,23,42,0.12)] sm:rounded-[36px]">
+        <div className="overflow-hidden rounded-[24px] border border-black/[0.04] bg-[#0a0e17] shadow-[0_24px_80px_rgba(15,23,42,0.12)] sm:rounded-[28px] md:rounded-[36px]">
           <div className="grid lg:grid-cols-[0.92fr_1.08fr]">
             {/* Copy */}
-            <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 md:px-12">
+            <div className="relative z-10 flex flex-col justify-center px-5 py-9 sm:px-10 sm:py-14 md:px-12">
               <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-gx-green">
                 Gift cards
               </p>
-              <h2 className="mt-3 max-w-[14ch] font-display text-3xl font-semibold tracking-tight text-white md:text-4xl lg:text-[2.65rem] lg:leading-[1.08]">
+              <h2 className="mt-3 max-w-[14ch] font-display text-[clamp(1.65rem,4vw,2.65rem)] font-semibold tracking-tight text-white lg:leading-[1.08]">
                 Buy gift cards without leaving your wallet
               </h2>
               <p className="mt-4 max-w-[40ch] text-[15px] leading-relaxed text-white/55 md:text-base">
@@ -192,23 +192,23 @@ export function GiftCards() {
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a
                   href={PLAY_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full bg-gx-green px-5 py-2.5 font-display text-sm font-semibold text-[#003318] transition hover:brightness-105"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-gx-green px-5 py-2.5 font-display text-sm font-semibold text-[#003318] transition hover:brightness-105"
                 >
                   Get the app
                 </a>
-                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2.5 font-display text-xs font-semibold text-white/70">
+                <span className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-center font-display text-xs font-semibold text-white/70">
                   Steam · Apple · Amazon · more
                 </span>
               </div>
             </div>
 
             {/* Fan of cards */}
-            <div className="relative min-h-[360px] border-t border-white/8 bg-[radial-gradient(ellipse_at_60%_40%,rgba(19,220,102,0.14),transparent_55%)] sm:min-h-[420px] lg:min-h-[480px] lg:border-l lg:border-t-0">
+            <div className="relative min-h-[280px] overflow-hidden border-t border-white/8 bg-[radial-gradient(ellipse_at_60%_40%,rgba(19,220,102,0.14),transparent_55%)] sm:min-h-[360px] md:min-h-[420px] lg:min-h-[480px] lg:border-l lg:border-t-0">
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0 opacity-[0.18]"
@@ -218,14 +218,16 @@ export function GiftCards() {
                   backgroundSize: "18px 18px",
                 }}
               />
-              {BRANDS.map((brand, index) => (
-                <GiftCardTile
-                  key={brand.id}
-                  brand={brand}
-                  index={index}
-                  reduceMotion={reduceMotion}
-                />
-              ))}
+              <div className="absolute inset-0 origin-center scale-[0.72] sm:scale-90 md:scale-95 lg:scale-100">
+                {BRANDS.map((brand, index) => (
+                  <GiftCardTile
+                    key={brand.id}
+                    brand={brand}
+                    index={index}
+                    reduceMotion={reduceMotion}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>

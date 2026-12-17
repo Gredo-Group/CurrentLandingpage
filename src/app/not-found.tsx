@@ -20,17 +20,17 @@ export default function NotFound() {
           <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-gx-green">
             404
           </p>
-          <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-white md:text-6xl">
+          <h1 className="mt-4 font-display text-[clamp(1.85rem,6vw,3.75rem)] font-semibold tracking-tight text-white">
             Page not found
           </h1>
           <p className="mx-auto mt-4 max-w-[40ch] text-[15px] leading-relaxed text-white/55 md:text-base">
             That route doesn’t exist — or it moved. Head home, or jump into the
             app while we tidy the map.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
             <Link
               href="/"
-              className="rounded-full bg-gx-green px-6 py-3 font-display text-sm font-semibold text-[#003318] transition hover:brightness-105"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-gx-green px-6 py-3 font-display text-sm font-semibold text-[#003318] transition hover:brightness-105"
             >
               Back to home
             </Link>
@@ -38,7 +38,7 @@ export default function NotFound() {
               href={PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-white/20 px-6 py-3 font-display text-sm font-semibold text-white transition hover:bg-white/5"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/20 px-6 py-3 font-display text-sm font-semibold text-white transition hover:bg-white/5"
             >
               Get the app
             </a>

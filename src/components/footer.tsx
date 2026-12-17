@@ -131,9 +131,9 @@ export function Footer() {
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white/8 text-white ring-1 ring-white/10 transition group-hover:bg-gx-green/15 group-hover:text-gx-green group-hover:ring-gx-green/30">
                 <ContactIcon type={item.icon} />
               </span>
-              <span>
+              <span className="min-w-0">
                 <span className="block text-sm text-white/45">{item.label}</span>
-                <span className="mt-1 block font-display text-lg font-semibold tracking-tight text-white transition group-hover:text-gx-green sm:text-xl">
+                <span className="mt-1 block break-words font-display text-base font-semibold tracking-tight text-white transition group-hover:text-gx-green sm:text-lg md:text-xl">
                   {item.value}
                 </span>
               </span>
@@ -249,7 +249,7 @@ export function Footer() {
                 />
                 <button
                   type="submit"
-                  className="h-12 shrink-0 rounded-full bg-gx-green px-6 font-display text-sm font-semibold text-[#003318] transition hover:brightness-105"
+                  className="h-12 w-full shrink-0 rounded-full bg-gx-green px-6 font-display text-sm font-semibold text-[#003318] transition hover:brightness-105 sm:w-auto"
                 >
                   Subscribe
                 </button>

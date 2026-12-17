@@ -435,20 +435,22 @@ function TransactionPops({ paused }: { paused: boolean }) {
   }, [paused]);
 
   return (
-    <AnimatePresence mode="popLayout">
-      {visible.map((item) => {
-        const card = POP_CARDS.find((c) => c.id === item.cardId);
-        const slot = SLOT_POOL[item.slotIndex];
-        if (!card || !slot) return null;
-        return (
-          <TxPop
-            key={`${item.cardId}-${item.slotIndex}`}
-            card={card}
-            slot={slot}
-          />
-        );
-      })}
-    </AnimatePresence>
+    <div className="pointer-events-none absolute inset-0 hidden md:block">
+      <AnimatePresence mode="popLayout">
+        {visible.map((item) => {
+          const card = POP_CARDS.find((c) => c.id === item.cardId);
+          const slot = SLOT_POOL[item.slotIndex];
+          if (!card || !slot) return null;
+          return (
+            <TxPop
+              key={`${item.cardId}-${item.slotIndex}`}
+              card={card}
+              slot={slot}
+            />
+          );
+        })}
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -457,11 +459,11 @@ export function GlobalTransfers() {
   const paused = !!reduceMotion;
 
   return (
-    <section id="global" className="bg-[#e6eaf1] px-4 py-16 md:px-8 md:py-24">
+    <section id="global" className="bg-[#e6eaf1] px-3 py-12 sm:px-4 sm:py-16 md:px-8 md:py-24">
       <div className="mx-auto max-w-[1200px]">
-        <div className="overflow-hidden rounded-[28px] border border-black/[0.04] bg-white shadow-[0_24px_80px_rgba(15,23,42,0.06)] sm:rounded-[36px]">
+        <div className="overflow-hidden rounded-[24px] border border-black/[0.04] bg-white shadow-[0_24px_80px_rgba(15,23,42,0.06)] sm:rounded-[28px] md:rounded-[36px]">
           <TooltipProvider delayDuration={120}>
-            <div className="relative isolate min-h-[320px] overflow-hidden bg-gradient-to-b from-[#eef2f7] via-[#f7f9fc] to-white px-3 pt-8 sm:min-h-[380px] sm:px-6 sm:pt-10 md:min-h-[420px] md:px-10 md:pt-12">
+            <div className="relative isolate min-h-[260px] overflow-hidden bg-gradient-to-b from-[#eef2f7] via-[#f7f9fc] to-white px-2 pt-6 sm:min-h-[320px] sm:px-6 sm:pt-10 md:min-h-[420px] md:px-10 md:pt-12">
               <GlobeGlow className="left-1/2 top-[58%] h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 bg-gx-green/20" />
 
               <Globe className="mx-auto max-w-[920px]">
@@ -488,7 +490,7 @@ export function GlobalTransfers() {
                         </TooltipTrigger>
                         <TooltipContent
                           side="top"
-                          className="flex min-w-[180px] flex-col gap-1.5 border-gx-border bg-white px-3.5 py-2.5 text-black shadow-lg"
+                          className="flex max-w-[min(180px,calc(100vw-2rem))] flex-col gap-1.5 border-gx-border bg-white px-3.5 py-2.5 text-black shadow-lg"
                         >
                           <div className="flex items-center justify-between gap-3">
                             <div className="flex items-center gap-2">
@@ -532,11 +534,11 @@ export function GlobalTransfers() {
             </div>
           </TooltipProvider>
 
-          <div className="px-6 pb-8 pt-2 sm:px-10 sm:pb-10 md:px-12 md:pb-12">
+          <div className="px-5 pb-8 pt-2 sm:px-10 sm:pb-10 md:px-12 md:pb-12">
             <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-gx-green">
               Global transfers
             </p>
-            <h2 className="mt-3 max-w-[18ch] font-display text-3xl font-semibold tracking-tight text-black md:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
+            <h2 className="mt-3 max-w-[18ch] font-display text-[clamp(1.65rem,4vw,2.75rem)] font-semibold tracking-tight text-black lg:leading-[1.08]">
               Instant global banking
             </h2>
             <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-black/55 md:text-base">

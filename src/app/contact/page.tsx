@@ -70,7 +70,7 @@ export default function ContactPage() {
                 className="block rounded-2xl border border-gx-border bg-white p-5 transition hover:border-black/20"
               >
                 <p className="text-sm text-gx-muted">{item.label}</p>
-                <p className="mt-1 font-display text-lg font-semibold text-black">
+                <p className="mt-1 break-words font-display text-base font-semibold text-black sm:text-lg">
                   {item.value}
                 </p>
               </a>
@@ -125,7 +125,7 @@ export default function ContactPage() {
               </div>
               <button
                 type="submit"
-                className="rounded-full bg-gx-green px-6 py-3 font-display text-sm font-semibold text-[#003318]"
+                className="min-h-12 w-full rounded-full bg-gx-green px-6 py-3 font-display text-sm font-semibold text-[#003318] sm:w-auto"
               >
                 Send message
               </button>

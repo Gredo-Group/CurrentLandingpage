@@ -30,7 +30,7 @@ const TXS: FloatTx[] = [
     amountClass: "text-emerald-300",
     icon: "↓",
     iconClass: "bg-white/10 text-emerald-300 ring-1 ring-white/15",
-    className: "left-[6%] top-[16%] lg:left-[-26%] lg:top-[25%]",
+    className: "left-[4%] top-[14%] lg:left-[-26%] lg:top-[25%]",
     delay: 0.55,
     glow: "radial-gradient(circle at 30% 40%, rgba(19,220,102,0.45), transparent 65%)",
     from: { x: -56, y: -28, rotate: -8, scale: 0.86 },
@@ -56,7 +56,7 @@ const TXS: FloatTx[] = [
     amountClass: "text-sky-300",
     icon: "⇄",
     iconClass: "bg-white/10 text-sky-300 ring-1 ring-white/15",
-    className: "left-[-11%] bottom-[18%] lg:left-[-11%] lg:bottom-[16%]",
+    className: "left-[2%] bottom-[14%] lg:left-[-11%] lg:bottom-[16%]",
     delay: 1.08,
     glow: "radial-gradient(circle at 40% 40%, rgba(56,189,248,0.4), transparent 65%)",
     from: { x: -40, y: 48, rotate: -6, scale: 0.86 },
@@ -67,7 +67,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function HeroFloatTx() {
   return (
-    <div className="pointer-events-none absolute inset-0 z-[6] hidden md:block" aria-hidden>
+    <div className="pointer-events-none absolute inset-0 z-[6] hidden lg:block" aria-hidden>
       {TXS.map((tx) => (
         <motion.div
           key={tx.id}

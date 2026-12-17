@@ -171,18 +171,18 @@ export function MarketsMarquee() {
           <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-gx-green align-middle" />
           {live ? "Live markets" : "Markets"}
         </p>
-        <h2 className="mx-auto mt-4 max-w-[18ch] font-display text-3xl font-semibold tracking-tight text-black md:text-5xl md:leading-[1.08]">
+        <h2 className="mx-auto mt-4 max-w-[18ch] font-display text-[clamp(1.65rem,4.5vw,3rem)] font-semibold tracking-tight text-black md:leading-[1.08]">
           Explore crypto, fiat &amp; stablecoins in one wallet
         </h2>
 
-        <div className="mx-auto mt-8 inline-flex flex-wrap justify-center gap-1 rounded-full border border-gx-border bg-[#f7f8fa] p-1.5">
+        <div className="mx-auto mt-8 flex w-full max-w-lg flex-wrap justify-center gap-1 rounded-2xl border border-gx-border bg-[#f7f8fa] p-1.5 sm:inline-flex sm:w-auto sm:max-w-none sm:rounded-full">
           {TABS.map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
               className={cn(
-                "rounded-full px-4 py-2 font-display text-sm font-semibold transition",
+                "min-h-10 flex-1 rounded-full px-3 py-2 font-display text-xs font-semibold transition sm:flex-none sm:px-4 sm:text-sm",
                 tab === t.id
                   ? "bg-black text-white shadow-sm"
                   : "text-gx-muted hover:text-black",
