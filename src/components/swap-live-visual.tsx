@@ -6,12 +6,12 @@ import { cn } from "@/lib/cn";
 
 const COINS = [
   { id: "usdt", label: "USDT", bg: "#26A17B", glyph: "₮" },
-  { id: "eth", label: "ETH", bg: "#627EEA", glyph: "Ξ" },
+  { id: "btc", label: "BTC", bg: "#F7931A", glyph: "₿" },
   { id: "ngn", label: "NGN", bg: "#008751", glyph: "₦" },
   { id: "gbp", label: "GBP", bg: "#C8102E", glyph: "£" },
 ] as const;
 
-const AMOUNTS = ["0.007 ETH", "120 USDT", "₦185,000", "£42.50"] as const;
+const AMOUNTS = ["0.012 BTC", "120 USDT", "₦185,000", "£42.50"] as const;
 
 /** Quidax Instant Swap–style live panel — GredoEx branded (Framer Motion, no third-party GIF). */
 export function SwapLiveVisual({ className }: { className?: string }) {
@@ -68,7 +68,16 @@ export function SwapLiveVisual({ className }: { className?: string }) {
                 className="grid h-7 w-7 place-items-center rounded-full text-[11px] font-bold text-white sm:h-8 sm:w-8 sm:text-xs"
                 style={{ background: coin.bg }}
               >
-                {coin.glyph}
+                {coin.id === "btc" ? (
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>
+                    <path
+                      fill="currentColor"
+                      d="M16.5 10.3c.2-1.5-.9-2.3-2.5-2.8l.5-2.1-1.3-.3-.5 2c-.3-.1-.7-.2-1-.2l.5-2-1.3-.3-.5 2.1c-.3-.1-.6-.1-.8-.2l-1.7-.4-.3 1.4s.9.2.9.2c.5.1.6.5.6.7l-.6 2.4.1.1-.9 3.3c-.1.2-.2.4-.6.3 0 0-.9-.2-.9-.2l-.6 1.5 1.6.4c.3.1.6.2.9.2l-.5 2.1 1.3.3.5-2.1c.3.1.7.2 1 .3l-.5 2 1.3.3.5-2.1c2.1.4 3.7.2 4.3-1.7.5-1.5 0-2.4-1.1-3 .8-.2 1.4-.7 1.5-1.8zm-2.7 3.8c-.4 1.5-2.9.7-3.8.5l.7-2.7c.8.2 3.5.6 3.1 2.2zm.4-3.9c-.3 1.4-2.4.7-3 .5l.6-2.4c.7.2 2.8.5 2.4 1.9z"
+                    />
+                  </svg>
+                ) : (
+                  coin.glyph
+                )}
               </span>
             </motion.div>
           ))}

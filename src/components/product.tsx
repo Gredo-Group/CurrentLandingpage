@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   motion,
   useMotionValueEvent,
   useReducedMotion,
 } from "framer-motion";
-import { PhoneFrame } from "@/components/phone-frame";
+import { BillsLiveVisual } from "@/components/bills-live-visual";
 import { SwapLiveVisual } from "@/components/swap-live-visual";
+import { TradeLiveVisual } from "@/components/trade-live-visual";
+import { WalletLiveVisual } from "@/components/wallet-live-visual";
 import { PLAY_STORE_URL } from "@/lib/site";
 import {
   StackingCardItem,
@@ -16,15 +18,7 @@ import {
 } from "@/components/ui/stacking-cards";
 import { cn } from "@/lib/cn";
 
-type FloatToast = {
-  title: string;
-  meta: string;
-  amount: string;
-  style?: "glass" | "activity";
-  icon?: "airtime" | "swap";
-};
-
-type CardVisual = "phone" | "swap-live";
+type CardVisual = "wallet-live" | "swap-live" | "bills-live" | "trade-live";
 
 const CARDS: {
   badge: string;
@@ -32,23 +26,15 @@ const CARDS: {
   body: string;
   points: string[];
   visual: CardVisual;
-  shot?: string;
   alt: string;
-  float: FloatToast;
 }[] = [
   {
     badge: "Home",
     title: "One wallet for fiat & everyday money",
     body: "Check balances, add funds via virtual account, send to banks or GredoEx users, and jump into bills — all from home.",
     points: ["NGN · USD · GHS · EUR · GBP", "Add · Send · Convert", "Bills · Gift cards"],
-    visual: "phone",
-    shot: "/app/home.jpg",
-    alt: "GredoEx home",
-    float: {
-      title: "Received · Chidi",
-      meta: "≈ ₦150,000 · just now",
-      amount: "+₦150,000",
-    },
+    visual: "wallet-live",
+    alt: "Live fiat wallet",
   },
   {
     badge: "Crypto",
@@ -57,197 +43,34 @@ const CARDS: {
     points: ["Live quotes before confirm", "Network-aware deposits", "Done / Failed history"],
     visual: "swap-live",
     alt: "Live crypto swap",
-    float: {
-      title: "Deposit · BTC",
-      meta: "On-chain · confirmed",
-      amount: "+0.012 BTC",
-    },
   },
   {
     badge: "Bills",
     title: "Airtime, data, power & more",
     body: "Top up any Nigerian number, pay electricity and cable, and keep presets ready — paid from your fiat balance.",
     points: ["Airtime & data", "Electricity & cable", "Quick amount presets"],
-    visual: "phone",
-    shot: "/app/airtime.jpg",
-    alt: "GredoEx airtime",
-    float: {
-      title: "Airtime",
-      meta: "MTN · Today, 08:12",
-      amount: "−₦2,000",
-      style: "activity",
-      icon: "airtime",
-    },
+    visual: "bills-live",
+    alt: "Live bills payment",
   },
   {
     badge: "Trade",
     title: "Preview the rate, then confirm",
     body: "Switch Buy, Sell, or Swap, lock a quote, and see exactly what you pay and receive before you commit.",
     points: ["Buy · Sell · Swap", "Balance % presets", "Quote expiry clarity"],
-    visual: "phone",
-    shot: "/app/trade.jpg",
-    alt: "GredoEx trade",
-    float: {
-      title: "Swap",
-      meta: "USDT → NGN · Today, 11:04",
-      amount: "₦85,400",
-      style: "activity",
-      icon: "swap",
-    },
+    visual: "trade-live",
+    alt: "Live trade quote",
   },
 ];
 
-function PhoneStage({
-  shot,
-  alt,
-  float,
-  priority,
-  reduceMotion,
-}: {
-  shot: string;
-  alt: string;
-  float: FloatToast;
-  priority?: boolean;
-  reduceMotion: boolean | null;
-}) {
-  const isActivity = float.style === "activity";
-
-  return (
-    <div
-      className={cn(
-        "relative mx-auto h-full w-full max-w-[280px] lg:mx-0 lg:max-w-none",
-        isActivity ? "overflow-visible" : "overflow-hidden",
-      )}
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-[48%] top-[38%] z-0 hidden aspect-square w-[125%] max-w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/14 sm:block"
-      />
-
-      <div className="relative z-[1] mx-auto w-[180px] sm:w-[220px] md:w-[260px] lg:w-[320px]">
-        <div
-          aria-hidden
-          className="absolute inset-8 -z-10 rounded-full bg-black/55 blur-3xl"
-        />
-        <PhoneFrame
-          src={shot}
-          alt={alt}
-          className="relative w-full"
-          priority={priority}
-        />
-
-        {isActivity ? (
-          <motion.div
-            aria-hidden
-            className="absolute left-[4%] top-[36%] z-20 w-[108%] sm:left-[8%] sm:top-[30%] sm:w-[85%]"
-            initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.94 }}
-            whileInView={
-              reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }
-            }
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div
-              className={cn(
-                "flex items-center gap-2.5 rounded-[1.25rem] border border-black/[0.04] bg-white px-3 py-2.5 shadow-[0_18px_50px_rgba(15,23,42,0.28)] sm:gap-3.5 sm:rounded-[1.5rem] sm:px-4 sm:py-3.5",
-                !reduceMotion && "gx-float",
-              )}
-            >
-              {float.icon === "swap" ? (
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#E0F2FE] text-[#0369a1] sm:h-10 sm:w-10">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-                    <path
-                      d="M7 7h11M15 3l4 4-4 4M17 17H6M9 13l-4 4 4 4"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-              ) : (
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#FFE566] text-[#5c4800] sm:h-10 sm:w-10">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-                    <rect
-                      x="7"
-                      y="2"
-                      width="10"
-                      height="20"
-                      rx="2.5"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                    />
-                    <path
-                      d="M10 18h4"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              )}
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-display text-[13px] font-semibold leading-tight text-[#0a0e17] sm:text-[15px]">
-                  {float.title}
-                </p>
-                <p className="mt-0.5 truncate text-[10px] text-black/45 sm:text-[12px]">
-                  {float.meta}
-                </p>
-              </div>
-              <p className="shrink-0 font-display text-[13px] font-semibold tabular-nums text-[#0a0e17] sm:text-[15px]">
-                {float.amount}
-              </p>
-            </div>
-          </motion.div>
-        ) : (
-          <motion.div
-            aria-hidden
-            className="absolute left-[32%] top-[26%] z-[2] w-[150px] sm:left-[40%] sm:top-[30%] sm:w-[210px] md:w-[230px]"
-            initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.94 }}
-            whileInView={
-              reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }
-            }
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div
-              className={cn(
-                "gx-glass-card relative rounded-[1.15rem] px-3 py-3 sm:rounded-2xl sm:px-4 sm:py-3.5",
-                !reduceMotion && "gx-glass-float",
-              )}
-            >
-              <div
-                className="gx-glass-glow opacity-70"
-                style={{
-                  background:
-                    "radial-gradient(circle at 30% 40%, rgba(19,220,102,0.4), transparent 65%)",
-                }}
-              />
-              <div className="flex items-center gap-2.5">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15 text-sm font-bold text-white ring-1 ring-white/20">
-                  ✓
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="truncate font-display text-[13px] font-semibold text-white sm:text-[14px]">
-                      {float.title}
-                    </p>
-                    <p className="shrink-0 font-display text-[12px] font-semibold tabular-nums text-emerald-300">
-                      {float.amount}
-                    </p>
-                  </div>
-                  <p className="mt-1 truncate text-[11px] text-white/60">
-                    {float.meta}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </div>
-    </div>
-  );
-}
+const VISUALS: Record<
+  CardVisual,
+  (props: { className?: string }) => ReactNode
+> = {
+  "wallet-live": (props) => <WalletLiveVisual {...props} />,
+  "swap-live": (props) => <SwapLiveVisual {...props} />,
+  "bills-live": (props) => <BillsLiveVisual {...props} />,
+  "trade-live": (props) => <TradeLiveVisual {...props} />,
+};
 
 const RAIL_OFFSET = "3.5rem";
 
@@ -324,6 +147,7 @@ export function Product() {
 
           {CARDS.map((card, index) => {
             const isLast = index === CARDS.length - 1;
+            const Visual = VISUALS[card.visual];
             return (
               <StackingCardItem
                 key={card.badge}
@@ -333,8 +157,7 @@ export function Product() {
                 className={cn(
                   reduceMotion
                     ? "h-auto"
-                    : // Tight sticky height ≈ card + small stack offset (kills the big gap)
-                      isLast
+                    : isLast
                       ? "h-[calc(520px+3.5rem)] sm:h-[calc(480px+3.5rem)] lg:h-[calc(460px+3.5rem)]"
                       : "h-[calc(520px+5.5rem)] sm:h-[calc(480px+5rem)] lg:h-[calc(460px+4.5rem)]",
                 )}
@@ -351,10 +174,6 @@ export function Product() {
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.06] via-transparent to-black/35" />
                     <div className="pointer-events-none absolute -left-20 top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-gx-green/15 blur-3xl" />
 
-                    {/*
-                      Mobile: copy on top (readable), visual below
-                      Desktop: visual | copy side by side
-                    */}
                     <div className="relative z-10 grid h-full w-full min-w-0 grid-rows-[auto_1fr] gap-3 overflow-hidden p-4 pb-0 sm:p-5 sm:pb-0 lg:grid-cols-[1.05fr_1fr] lg:grid-rows-1 lg:gap-6 lg:p-8 lg:pb-0">
                       <div className="relative min-w-0 lg:order-2 lg:self-center lg:pb-8">
                         <div className="flex items-center justify-between gap-3">
@@ -385,17 +204,7 @@ export function Product() {
                       </div>
 
                       <div className="relative min-h-0 min-w-0 overflow-hidden lg:order-1">
-                        {card.visual === "swap-live" ? (
-                          <SwapLiveVisual className="h-full min-h-[220px]" />
-                        ) : (
-                          <PhoneStage
-                            shot={card.shot!}
-                            alt={card.alt}
-                            float={card.float}
-                            priority={index < 2}
-                            reduceMotion={reduceMotion}
-                          />
-                        )}
+                        <Visual className="h-full min-h-[220px]" />
                       </div>
                     </div>
 
