@@ -53,31 +53,55 @@ function BillsGraphic({ className }: { className?: string }) {
   );
 }
 
+/** Same coin-tile language as the stack Instant Swap panel. */
 function MarketsGraphic({ className }: { className?: string }) {
+  const coins = [
+    {
+      id: "btc",
+      bg: "#F7931A",
+      mark: (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path
+            fill="currentColor"
+            d="M16.5 10.3c.2-1.5-.9-2.3-2.5-2.8l.5-2.1-1.3-.3-.5 2c-.3-.1-.7-.2-1-.2l.5-2-1.3-.3-.5 2.1c-.3-.1-.6-.1-.8-.2l-1.7-.4-.3 1.4s.9.2.9.2c.5.1.6.5.6.7l-.6 2.4.1.1-.9 3.3c-.1.2-.2.4-.6.3 0 0-.9-.2-.9-.2l-.6 1.5 1.6.4c.3.1.6.2.9.2l-.5 2.1 1.3.3.5-2.1c.3.1.7.2 1 .3l-.5 2 1.3.3.5-2.1c2.1.4 3.7.2 4.3-1.7.5-1.5 0-2.4-1.1-3 .8-.2 1.4-.7 1.5-1.8zm-2.7 3.8c-.4 1.5-2.9.7-3.8.5l.7-2.7c.8.2 3.5.6 3.1 2.2zm.4-3.9c-.3 1.4-2.4.7-3 .5l.6-2.4c.7.2 2.8.5 2.4 1.9z"
+          />
+        </svg>
+      ),
+    },
+    {
+      id: "eth",
+      bg: "#627EEA",
+      mark: <span className="text-[11px] font-bold leading-none">Ξ</span>,
+    },
+    {
+      id: "usdt",
+      bg: "#26A17B",
+      mark: <span className="text-[11px] font-bold leading-none">₮</span>,
+    },
+  ] as const;
+
   return (
-    <svg viewBox="0 0 120 80" className={className} fill="none" aria-hidden>
-      <circle cx="38" cy="40" r="24" fill="currentColor" opacity="0.12" />
-      <circle cx="38" cy="40" r="24" stroke="currentColor" strokeWidth="2" />
-      <circle cx="38" cy="40" r="17" fill="#13DC66" />
-      <path
-        d="M34 27.5v25M42 27.5v25M32 33.5h11c2.8 0 4.8 1.4 4.8 3.7s-2 3.7-4.8 3.7H32m0 0h11.5c3 0 5.2 1.5 5.2 4s-2.2 4-5.2 4H32"
-        stroke="#0a0e17"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path d="M72 58V36" stroke="currentColor" strokeWidth="5" strokeLinecap="round" opacity="0.25" />
-      <path d="M84 58V24" stroke="currentColor" strokeWidth="5" strokeLinecap="round" opacity="0.4" />
-      <path d="M96 58V42" stroke="currentColor" strokeWidth="5" strokeLinecap="round" opacity="0.25" />
-      <path
-        d="M70 40l14-16 14 12"
-        stroke="#13DC66"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="98" cy="36" r="3.5" fill="#13DC66" />
-    </svg>
+    <div
+      className={cn(
+        "flex h-full w-full items-center justify-center gap-2 sm:gap-2.5",
+        className,
+      )}
+      aria-hidden
+    >
+      {coins.map((coin) => (
+        <div
+          key={coin.id}
+          className="grid h-11 w-11 place-items-center rounded-2xl bg-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:h-12 sm:w-12"
+        >
+          <span
+            className="grid h-7 w-7 place-items-center rounded-full text-white sm:h-8 sm:w-8"
+            style={{ background: coin.bg }}
+          >
+            {coin.mark}
+          </span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -176,7 +200,9 @@ export function Stats() {
                     className={cn(
                       featured
                         ? "h-24 w-full max-w-[220px] sm:h-36 sm:max-w-[280px]"
-                        : "h-14 w-full max-w-[120px] sm:h-16 sm:max-w-[140px]",
+                        : stat.id === "markets"
+                          ? "h-14 w-full max-w-[160px] sm:h-16 sm:max-w-[180px]"
+                          : "h-14 w-full max-w-[120px] sm:h-16 sm:max-w-[140px]",
                     )}
                   >
                     <Graphic className="h-full w-full" />
