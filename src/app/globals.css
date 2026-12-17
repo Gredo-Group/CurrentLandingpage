@@ -1,26 +1,349 @@
+@import url("https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
+  --gx-bg: #e6eaf1;
+  --gx-surface: #ffffff;
+  --gx-surface-muted: #eef1f6;
+  --gx-ink: #000000;
+  --gx-muted: #6b7280;
+  --gx-border: #d8dee8;
+  --gx-green: #13dc66;
+  --gx-navy: #000e2b;
+  --gx-radius: 32px;
+  --gx-radius-sm: 20px;
+  --gx-radius-pill: 999px;
+
+  /* shadcn / Globe tokens → GredoEx */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0a0e17;
+  --primary: #13dc66;
+  --primary-foreground: #003318;
+  --muted: #eef1f6;
+  --muted-foreground: #6b7280;
+  --popover: #ffffff;
+  --popover-foreground: #0a0e17;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #d8dee8;
+  --input: #d8dee8;
+  --ring: #13dc66;
+  --accent: #eef1f6;
+  --accent-foreground: #0a0e17;
+  --secondary: #eef1f6;
+  --secondary-foreground: #0a0e17;
 }
 
 @theme inline {
+  --color-gx-bg: var(--gx-bg);
+  --color-gx-surface: var(--gx-surface);
+  --color-gx-muted-surface: var(--gx-surface-muted);
+  --color-gx-ink: var(--gx-ink);
+  --color-gx-muted: var(--gx-muted);
+  --color-gx-border: var(--gx-border);
+  --color-gx-green: var(--gx-green);
+  --color-gx-navy: var(--gx-navy);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --font-display: "Clash Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", "Clash Grotesk", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--gx-bg);
+  color: var(--gx-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--gx-green);
+  color: #000;
+}
+
+@keyframes gx-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gx-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes gx-pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+.gx-orbit {
+  animation: gx-orbit 28s linear infinite;
+}
+
+.gx-orbit-reverse {
+  animation: gx-orbit 36s linear infinite reverse;
+}
+
+.gx-float {
+  animation: gx-float 5.5s ease-in-out infinite;
+}
+
+.gx-dot-pulse {
+  animation: gx-pulse-dot 2.4s ease-in-out infinite;
+}
+
+.gx-glass-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.08) 42%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px) saturate(1.6);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+}
+
+/* Film-grain / frosted texture — matches membership-card glass look */
+.gx-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+  mix-blend-mode: overlay;
+  background-image: url("/noise.svg");
+  background-size: 140px 140px;
+  background-repeat: repeat;
+}
+
+.gx-glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    transparent 38%,
+    transparent 70%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+}
+
+.gx-glass-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.gx-glass-glow {
+  position: absolute;
+  inset: -30% -20%;
+  z-index: -1;
+  filter: blur(28px);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Soft frosted bubbles (Coinera hero) */
+.gx-hero-bubble {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 32%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(180, 186, 198, 0.12) 38%,
+    rgba(80, 86, 98, 0.06) 68%,
+    transparent 78%
+  );
+  filter: blur(2px);
+  mix-blend-mode: screen;
+  animation: gx-bubble-breathe 9s ease-in-out infinite;
+}
+
+.gx-hero-bubble-lg {
+  width: min(52vw, 420px);
+  height: min(52vw, 420px);
+  opacity: 0.55;
+  animation-delay: 0s;
+}
+
+.gx-hero-bubble-md {
+  width: min(28vw, 220px);
+  height: min(28vw, 220px);
+  opacity: 0.4;
+  animation-delay: 1.2s;
+}
+
+.gx-hero-bubble-sm {
+  width: 72px;
+  height: 72px;
+  opacity: 0.35;
+  animation-delay: 2s;
+}
+
+.gx-hero-bubble-xs {
+  width: 36px;
+  height: 36px;
+  opacity: 0.45;
+  filter: blur(0.5px);
+  animation-delay: 0.6s;
+}
+
+.gx-hero-bubble-ring {
+  width: min(70vw, 560px);
+  height: min(70vw, 560px);
+  opacity: 0.22;
+  background: radial-gradient(
+    circle,
+    transparent 58%,
+    rgba(255, 255, 255, 0.08) 64%,
+    transparent 72%
+  );
+  filter: blur(1px);
+  animation-delay: 2.4s;
+}
+
+@keyframes gx-bubble-breathe {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.04) translate3d(0, -6px, 0);
+  }
+}
+
+.gx-glass-float {
+  animation: gx-glass-drift 5.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes gx-glass-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+/* 3-row markets marquee */
+.gx-marquee-mask {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.gx-marquee-left {
+  animation: gx-marquee-left linear infinite;
+}
+
+.gx-marquee-right {
+  animation: gx-marquee-right linear infinite;
+}
+
+@keyframes gx-marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.333%, 0, 0);
+  }
+}
+
+@keyframes gx-marquee-right {
+  from {
+    transform: translate3d(-33.333%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gx-orbit,
+  .gx-orbit-reverse,
+  .gx-float,
+  .gx-dot-pulse,
+  .gx-glass-float,
+  .gx-hero-bubble,
+  .gx-marquee-left,
+  .gx-marquee-right {
+    animation: none;
+  }
 }
