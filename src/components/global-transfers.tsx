@@ -539,11 +539,11 @@ export function GlobalTransfers() {
               Global transfers
             </p>
             <h2 className="mt-3 max-w-[18ch] font-display text-[clamp(1.65rem,4vw,2.75rem)] font-semibold tracking-tight text-black lg:leading-[1.08]">
-              Instant global banking
+              Cross-border transfers, without the wait
             </h2>
             <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-black/55 md:text-base">
               Move value across NGN, USD, GHS, EUR, and GBP — send to banks or
-              GredoEx users without the usual cross-border wait.
+              GredoEx users with clear FX before you confirm.
             </p>
 
             <ul className="mt-6 flex flex-wrap gap-2.5">

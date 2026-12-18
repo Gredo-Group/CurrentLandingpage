@@ -40,7 +40,7 @@ const CARDS: {
     badge: "Crypto",
     title: "Trade, deposit & withdraw",
     body: "Buy and sell with live quotes, deposit on-chain, withdraw to external wallets or GredoEx users, and track every move.",
-    points: ["Live quotes before confirm", "Network-aware deposits", "Done / Failed history"],
+    points: ["Live quotes before confirm", "Network-aware deposits", "Transaction status history"],
     visual: "swap-live",
     alt: "Live crypto swap",
   },

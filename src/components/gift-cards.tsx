@@ -96,7 +96,7 @@ const BRANDS = [
 const POINTS = [
   "Pay from fiat or crypto balance",
   "Instant digital delivery",
-  "Popular brands, local pricing feel",
+  "Popular brands, transparent pricing",
 ];
 
 function GiftCardTile({

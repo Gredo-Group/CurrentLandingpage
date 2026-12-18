@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { FormEvent, useState } from "react";
 import {
+  COMPANY_LINE,
+  CRYPTO_RISK_NOTE,
   OFFICE_ADDRESS,
   PLAY_STORE_URL,
   SUPPORT_EMAIL,
@@ -21,6 +23,7 @@ const COMPANY_LINKS = [
   { href: "/contact", label: "Contact" },
   { href: "/help", label: "Help center" },
   { href: "/privacy-policy", label: "Privacy policy" },
+  { href: "/terms", label: "Terms of use" },
 ];
 
 const PRODUCT_LINKS = [
@@ -257,8 +260,29 @@ export function Footer() {
             </div>
           </div>
 
+          {/* Legal / company */}
+          <div className="mt-10 space-y-4 border-t border-white/8 pt-8">
+            <p className="max-w-3xl text-xs leading-relaxed text-white/35 sm:text-[13px]">
+              {COMPANY_LINE} Support:{" "}
+              <a
+                href={`mailto:${SUPPORT_EMAIL}`}
+                className="text-white/55 transition hover:text-white"
+              >
+                {SUPPORT_EMAIL}
+              </a>
+              .
+            </p>
+            <p className="max-w-3xl text-xs leading-relaxed text-white/30 sm:text-[13px]">
+              {CRYPTO_RISK_NOTE}{" "}
+              <a href="/terms#crypto-risk" className="text-white/50 underline-offset-2 hover:underline">
+                Read the risk disclosure
+              </a>
+              .
+            </p>
+          </div>
+
           {/* Bottom bar */}
-          <div className="mt-10 flex flex-col gap-4 border-t border-white/8 py-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-4 border-t border-white/8 py-8 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <Image
                 src="/logo-white.png"
@@ -277,6 +301,9 @@ export function Footer() {
               </a>
               <a href="/privacy-policy" className="transition hover:text-white">
                 Privacy
+              </a>
+              <a href="/terms" className="transition hover:text-white">
+                Terms
               </a>
               <a href="/delete-account" className="transition hover:text-white">
                 Delete account

@@ -73,8 +73,8 @@ export function Markets() {
               <div className="max-w-xs text-white">
                 <h3 className="font-display text-xl font-semibold">Activity you can trust</h3>
                 <p className="mt-3 text-sm leading-relaxed text-white/65">
-                  Deposits, withdrawals, converts, and trades — with clear Done / Failed status and
-                  asset-level history.
+                  Deposits, withdrawals, converts, and trades — with clear transaction
+                  status and asset-level history.
                 </p>
               </div>
             </div>

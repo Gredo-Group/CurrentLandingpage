@@ -9,7 +9,7 @@ import { OFFICE_ADDRESS, PLAY_STORE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About us",
   description:
-    "GredoEx is a multi-rail wallet for fiat, crypto, bills, gift cards, and cross-border transfers — built by Gredo Group in Abuja.",
+    "GredoEx is a multi-currency wallet for fiat, crypto, bills, gift cards, and cross-border transfers — built by Gredo Group in Abuja.",
 };
 
 const BUILD = [
@@ -199,7 +199,10 @@ export default function AboutPage() {
       </section>
 
       {/* Trust */}
-      <section className="border-y border-gx-border bg-[#050a18] px-4 py-16 md:px-8 md:py-24">
+      <section
+        id="trust"
+        className="scroll-mt-24 border-y border-gx-border bg-[#050a18] px-4 py-16 md:px-8 md:py-24"
+      >
         <div className="mx-auto grid max-w-[1080px] items-center gap-10 lg:grid-cols-[1fr_minmax(260px,340px)] lg:gap-16">
           <div>
             <p className="font-display text-xs font-medium uppercase tracking-[0.18em] text-white/40">

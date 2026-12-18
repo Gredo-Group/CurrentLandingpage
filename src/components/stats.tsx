@@ -376,7 +376,7 @@ export function Stats() {
             About GredoEx
           </span>
           <h2 className="mt-4 px-1 font-display text-[clamp(1.65rem,4.5vw,3rem)] font-semibold tracking-tight">
-            The most useful multi-rail wallet
+            Fiat, crypto, and everyday payments in one wallet
           </h2>
         </div>
 

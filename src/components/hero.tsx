@@ -75,7 +75,7 @@ export function Hero() {
               >
                 Instant fiat.{" "}
                 <span className="whitespace-nowrap text-gx-green">Crypto swaps</span>.
-                Quick bills.
+                Everyday bills.
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 14 }}
@@ -84,7 +84,8 @@ export function Hero() {
                 className="mt-4 max-w-[38ch] font-display text-[15px] leading-relaxed text-white/75 sm:mt-5 sm:text-base md:text-lg"
               >
                 One app for virtual accounts, bill payments, crypto buy/sell &amp;
-                swaps, dollar cards, and cross-border transfers.
+                swaps, and multi-currency transfers — with clear rates before you
+                confirm.
               </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 12 }}

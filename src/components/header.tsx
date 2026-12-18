@@ -20,6 +20,7 @@ const COMPANY_LINKS = [
   { href: "/contact", label: "Contact" },
   { href: "/help", label: "Help center" },
   { href: "/privacy-policy", label: "Privacy policy" },
+  { href: "/terms", label: "Terms of use" },
 ];
 
 export function Header() {

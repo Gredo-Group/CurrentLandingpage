@@ -24,7 +24,7 @@ const STATUS = [
   },
   {
     title: "Support online",
-    meta: "Avg reply under 5 min",
+    meta: "Human help when you need it",
     badge: "Live",
   },
   {
@@ -33,6 +33,8 @@ const STATUS = [
     badge: "OK",
   },
 ] as const;
+
+const CHECKS = ["Verified", "PIN on", "Support"] as const;
 
 function PillarIcon({ type }: { type: (typeof PILLARS)[number]["icon"] }) {
   if (type === "id") {
@@ -79,28 +81,27 @@ function PillarIcon({ type }: { type: (typeof PILLARS)[number]["icon"] }) {
   );
 }
 
-/** About Trust section — security / KYC / support live panel. */
+/** About Trust section — KYC / PIN / support (no fake “% protected” score). */
 export function TrustLiveVisual({ className }: { className?: string }) {
   const reduceMotion = useReducedMotion();
   const [statusIndex, setStatusIndex] = useState(0);
-  const [ring, setRing] = useState(0);
+  const [checkIndex, setCheckIndex] = useState(0);
 
   useEffect(() => {
     if (reduceMotion) return;
     const statusId = window.setInterval(() => {
       setStatusIndex((i) => (i + 1) % STATUS.length);
     }, 2800);
-    const ringId = window.setInterval(() => {
-      setRing((r) => (r + 1) % 100);
-    }, 40);
+    const checkId = window.setInterval(() => {
+      setCheckIndex((i) => (i + 1) % CHECKS.length);
+    }, 1800);
     return () => {
       window.clearInterval(statusId);
-      window.clearInterval(ringId);
+      window.clearInterval(checkId);
     };
   }, [reduceMotion]);
 
   const status = STATUS[statusIndex];
-  const progress = reduceMotion ? 86 : 62 + (ring % 38);
 
   return (
     <div
@@ -151,79 +152,55 @@ export function TrustLiveVisual({ className }: { className?: string }) {
         </div>
 
         <div className="mt-5 rounded-[18px] bg-white px-4 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.2)] sm:px-5">
-          <div className="relative mx-auto grid h-[108px] w-[108px] place-items-center sm:h-[120px] sm:w-[120px]">
-            <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 120 120" aria-hidden>
-              <circle
-                cx="60"
-                cy="60"
-                r="52"
-                fill="none"
-                stroke="rgba(10,14,23,0.08)"
-                strokeWidth="8"
-              />
-              <motion.circle
-                cx="60"
-                cy="60"
-                r="52"
-                fill="none"
-                stroke="#13DC66"
-                strokeWidth="8"
-                strokeLinecap="round"
-                strokeDasharray={2 * Math.PI * 52}
-                animate={
-                  reduceMotion
-                    ? { strokeDashoffset: 2 * Math.PI * 52 * (1 - 0.86) }
-                    : {
-                        strokeDashoffset: [
-                          2 * Math.PI * 52 * 0.38,
-                          2 * Math.PI * 52 * 0.12,
-                          2 * Math.PI * 52 * 0.38,
-                        ],
-                      }
-                }
-                transition={
-                  reduceMotion
-                    ? undefined
-                    : { duration: 4.5, repeat: Infinity, ease: "easeInOut" }
-                }
-              />
-            </svg>
-            <div className="relative text-center">
-              <motion.span
-                className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-[#0a0e17] text-gx-green"
-                animate={reduceMotion ? undefined : { scale: [1, 1.06, 1] }}
-                transition={
-                  reduceMotion
-                    ? undefined
-                    : { duration: 2, repeat: Infinity, ease: "easeInOut" }
-                }
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path
-                    d="M12 3 5 6.5v5.2C5 16.4 8 20 12 21.5 16 20 19 16.4 19 11.7V6.5L12 3Z"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="m9 12 2 2 4-4"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </motion.span>
-              <p className="mt-1.5 font-display text-xs font-semibold tabular-nums text-[#0a0e17]">
-                {Math.round(progress)}%
-              </p>
-              <p className="text-[10px] font-medium text-black/40">Protected</p>
-            </div>
+          <div className="flex flex-col items-center text-center">
+            <motion.span
+              className="grid h-14 w-14 place-items-center rounded-full bg-[#0a0e17] text-gx-green ring-4 ring-gx-green/15 sm:h-16 sm:w-16"
+              animate={reduceMotion ? undefined : { scale: [1, 1.04, 1] }}
+              transition={
+                reduceMotion
+                  ? undefined
+                  : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }
+              }
+            >
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path
+                  d="M12 3 5 6.5v5.2C5 16.4 8 20 12 21.5 16 20 19 16.4 19 11.7V6.5L12 3Z"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="m9 12 2 2 4-4"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </motion.span>
+            <p className="mt-3 font-display text-sm font-semibold text-[#0a0e17] sm:text-[15px]">
+              Account secured
+            </p>
+            <p className="mt-1 text-[11px] font-medium text-black/40 sm:text-xs">
+              KYC · PIN · Support
+            </p>
           </div>
 
-          <p className="mt-3 text-center text-[11px] font-medium tracking-wide text-black/40 sm:text-xs">
-            Account security score
-          </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+            {CHECKS.map((label, i) => (
+              <span
+                key={label}
+                className={cn(
+                  "rounded-full px-2.5 py-1 text-[10px] font-semibold sm:text-[11px]",
+                  i === checkIndex
+                    ? "bg-[#0a0e17] text-white"
+                    : "bg-black/[0.06] text-[#0a0e17]/65",
+                )}
+              >
+                {label}
+              </span>
+            ))}
+          </div>
         </div>
 
         <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.08] px-3 py-2.5 sm:px-3.5 sm:py-3">
