@@ -5,7 +5,7 @@ import { Product } from "@/components/product";
 import { GlobalTransfers } from "@/components/global-transfers";
 import { GiftCards } from "@/components/gift-cards";
 import { MarketsMarquee } from "@/components/markets-marquee";
-import { TrustStrip } from "@/components/trust-strip";
+import { TrustCarousel } from "@/components/trust-carousel";
 import { FinalCta } from "@/components/final-cta";
 import { Footer } from "@/components/footer";
 import { Reveal } from "@/components/reveal";
@@ -15,7 +15,6 @@ export default function HomePage() {
     <main>
       <Header />
       <Hero />
-      <TrustStrip />
       <MarketsMarquee />
       <Reveal delay={0.05}>
         <Stats />
@@ -24,6 +23,9 @@ export default function HomePage() {
         <GiftCards />
       </Reveal>
       <Product />
+      <Reveal>
+        <TrustCarousel />
+      </Reveal>
       <Reveal>
         <GlobalTransfers />
       </Reveal>
