@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { PLAY_STORE_URL } from "@/lib/site";
 import { HeroFloatTx } from "@/components/hero-float-tx";
+import { GooglePlayIcon } from "@/components/google-play-icon";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -97,15 +98,10 @@ export function Hero() {
                   href={PLAY_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center justify-center rounded-full bg-white px-5 font-display text-sm font-semibold text-black transition hover:bg-white/90 sm:h-12 sm:px-6"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-5 font-display text-sm font-semibold text-black transition hover:bg-white/90 sm:h-12 sm:px-6"
                 >
+                  <GooglePlayIcon className="h-4 w-4" />
                   Get on Google Play
-                </a>
-                <a
-                  href="#about"
-                  className="inline-flex h-11 items-center justify-center rounded-full border border-white/25 px-5 font-display text-sm font-semibold text-white transition hover:border-white/50 sm:h-12 sm:px-6"
-                >
-                  More about us
                 </a>
               </motion.div>
             </motion.div>

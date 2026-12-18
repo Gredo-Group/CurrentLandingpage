@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { PLAY_STORE_URL } from "@/lib/site";
 import { cn } from "@/lib/cn";
+import { GooglePlayIcon } from "@/components/google-play-icon";
 
 const LINKS = [
   { href: "/#home", label: "Home" },
@@ -167,9 +168,10 @@ export function Header() {
                   href={PLAY_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 mb-2 block rounded-full bg-black px-5 py-3.5 text-center font-display text-sm font-semibold text-white"
+                  className="mt-5 mb-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-black px-5 py-3.5 text-center font-display text-sm font-semibold text-white"
                   onClick={closeMenu}
                 >
+                  <GooglePlayIcon className="h-4 w-4" />
                   Get on Google Play
                 </a>
               </div>
@@ -256,8 +258,9 @@ export function Header() {
                 href={PLAY_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden rounded-full bg-black px-5 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-black/85 lg:inline-flex"
+                className="hidden items-center gap-2 rounded-full bg-black px-5 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-black/85 lg:inline-flex"
               >
+                <GooglePlayIcon className="h-4 w-4" />
                 Get on Google Play
               </a>
 

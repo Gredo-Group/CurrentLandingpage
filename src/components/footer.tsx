@@ -10,6 +10,7 @@ import {
   SUPPORT_EMAIL,
   SUPPORT_PHONE,
 } from "@/lib/site";
+import { GooglePlayIcon } from "@/components/google-play-icon";
 
 const MAIN_LINKS = [
   { href: "/#home", label: "Home" },
@@ -162,8 +163,9 @@ export function Footer() {
                 href={PLAY_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-7 inline-flex rounded-full bg-gx-green px-6 py-3 font-display text-sm font-semibold text-[#003318] transition hover:brightness-105"
+                className="mt-7 inline-flex items-center gap-2 rounded-full bg-gx-green px-6 py-3 font-display text-sm font-semibold text-[#003318] transition hover:brightness-105"
               >
+                <GooglePlayIcon className="h-4 w-4" />
                 Download app
               </a>
             </div>
@@ -312,8 +314,9 @@ export function Footer() {
                 href={PLAY_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition hover:text-white"
+                className="inline-flex items-center gap-1.5 transition hover:text-white"
               >
+                <GooglePlayIcon className="h-3.5 w-3.5" />
                 Google Play
               </a>
             </div>

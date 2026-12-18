@@ -11,6 +11,7 @@ import { SwapLiveVisual } from "@/components/swap-live-visual";
 import { TradeLiveVisual } from "@/components/trade-live-visual";
 import { WalletLiveVisual } from "@/components/wallet-live-visual";
 import { PLAY_STORE_URL } from "@/lib/site";
+import { GooglePlayIcon } from "@/components/google-play-icon";
 import {
   StackingCardItem,
   StackingCards,
@@ -109,8 +110,9 @@ function StackRail({ total }: { total: number }) {
           href={PLAY_STORE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="pointer-events-auto shrink-0 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-display text-[11px] font-semibold text-white/90 transition hover:bg-white/10 sm:px-3.5 sm:text-xs"
+          className="pointer-events-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-display text-[11px] font-semibold text-white/90 transition hover:bg-white/10 sm:px-3.5 sm:text-xs"
         >
+          <GooglePlayIcon className="h-3 w-3" />
           Get the app
         </a>
       </div>

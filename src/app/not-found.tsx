@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PLAY_STORE_URL } from "@/lib/site";
+import { GooglePlayIcon } from "@/components/google-play-icon";
 
 export default function NotFound() {
   return (
@@ -38,8 +39,9 @@ export default function NotFound() {
               href={PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/20 px-6 py-3 font-display text-sm font-semibold text-white transition hover:bg-white/5"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3 font-display text-sm font-semibold text-white transition hover:bg-white/5"
             >
+              <GooglePlayIcon className="h-4 w-4" />
               Get the app
             </a>
           </div>

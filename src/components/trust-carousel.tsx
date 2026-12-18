@@ -71,48 +71,60 @@ export function TrustCarousel() {
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
-          {CARDS.map((card, i) => (
-            <motion.article
-              key={card.id}
-              initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{
-                duration: 0.5,
-                delay: i * 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative flex min-h-[420px] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_24px_48px_-12px_rgba(0,0,0,0.55),0_8px_24px_-8px_rgba(0,0,0,0.35),0_0_0_1px_rgba(255,255,255,0.06)] sm:min-h-[460px]"
-            >
-              <div className="relative z-10 px-5 pt-5 sm:px-6 sm:pt-6">
-                <p className="font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-black/40">
-                  {card.label}
-                </p>
-                <h3 className="mt-1.5 max-w-[18ch] font-display text-base font-semibold tracking-tight text-[#0a0e17] sm:text-[17px]">
-                  {card.title}
-                </h3>
-                <p className="mt-2 max-w-[36ch] text-[12px] leading-relaxed text-[#0a0e17]/75 sm:text-[13px]">
-                  {card.body}
-                </p>
-              </div>
-
-              {card.shot ? (
-                <div className="relative mt-auto h-[260px] w-full overflow-hidden sm:h-[300px]">
-                  <Image
-                    src={card.shot}
-                    alt={card.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    priority={i === 1}
-                    className="origin-bottom scale-[1.04] object-cover object-bottom"
-                  />
+        <div className="relative mt-10">
+          <div className="grid gap-4 md:grid-cols-3 md:gap-5">
+            {CARDS.map((card, i) => (
+              <motion.article
+                key={card.id}
+                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.5,
+                  delay: i * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="relative flex min-h-[420px] flex-col overflow-hidden rounded-t-2xl bg-white shadow-[0_24px_48px_-12px_rgba(0,0,0,0.55),0_8px_24px_-8px_rgba(0,0,0,0.35),0_0_0_1px_rgba(255,255,255,0.06)] sm:min-h-[460px]"
+              >
+                <div className="relative z-10 px-5 pt-5 sm:px-6 sm:pt-6">
+                  <p className="font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-black/40">
+                    {card.label}
+                  </p>
+                  <h3 className="mt-1.5 max-w-[18ch] font-display text-base font-semibold tracking-tight text-[#0a0e17] sm:text-[17px]">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2 max-w-[36ch] text-[12px] leading-relaxed text-[#0a0e17]/75 sm:text-[13px]">
+                    {card.body}
+                  </p>
                 </div>
-              ) : (
-                <div className="mt-auto h-[260px] sm:h-[300px]" aria-hidden />
-              )}
-            </motion.article>
-          ))}
+
+                {card.shot ? (
+                  <div className="relative mt-auto h-[260px] w-full overflow-hidden sm:h-[300px]">
+                    <Image
+                      src={card.shot}
+                      alt={card.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      priority={i === 1}
+                      className="origin-bottom scale-[1.04] object-cover object-bottom"
+                    />
+                  </div>
+                ) : (
+                  <div className="mt-auto h-[260px] sm:h-[300px]" aria-hidden />
+                )}
+              </motion.article>
+            ))}
+          </div>
+
+          {/* One straight linear fade across the row — no per-card curve */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28"
+            style={{
+              background:
+                "linear-gradient(to top, #0a0e17 0%, #0a0e17 18%, transparent 100%)",
+            }}
+          />
         </div>
       </div>
     </section>

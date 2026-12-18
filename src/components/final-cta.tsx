@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { PLAY_STORE_URL, SUPPORT_EMAIL } from "@/lib/site";
+import { GooglePlayIcon } from "@/components/google-play-icon";
 
 export function FinalCta() {
   return (
@@ -29,8 +30,9 @@ export function FinalCta() {
             href={PLAY_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 text-center font-display text-sm font-semibold text-black"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-center font-display text-sm font-semibold text-black"
           >
+            <GooglePlayIcon className="h-4 w-4" />
             Get on Google Play
           </a>
           <a

@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { PhoneFrame } from "@/components/phone-frame";
 import { TrustLiveVisual } from "@/components/trust-live-visual";
 import { OFFICE_ADDRESS, PLAY_STORE_URL } from "@/lib/site";
+import { GooglePlayIcon } from "@/components/google-play-icon";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -264,8 +265,9 @@ export default function AboutPage() {
               href={PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 font-display text-sm font-semibold text-black transition hover:bg-white/90"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-display text-sm font-semibold text-black transition hover:bg-white/90"
             >
+              <GooglePlayIcon className="h-4 w-4" />
               Get on Google Play
             </a>
             <Link
