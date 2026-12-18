@@ -16,6 +16,9 @@ const BRANDS = [
     rotate: -8,
     x: "8%",
     y: "12%",
+    // Mobile: push outward so the fan isn’t one cluster
+    mx: "0%",
+    my: "2%",
     z: 1,
   },
   {
@@ -28,6 +31,8 @@ const BRANDS = [
     rotate: 4,
     x: "28%",
     y: "28%",
+    mx: "34%",
+    my: "20%",
     z: 3,
   },
   {
@@ -40,6 +45,8 @@ const BRANDS = [
     rotate: -3,
     x: "52%",
     y: "8%",
+    mx: "58%",
+    my: "0%",
     z: 2,
   },
   {
@@ -52,6 +59,8 @@ const BRANDS = [
     rotate: 7,
     x: "58%",
     y: "42%",
+    mx: "62%",
+    my: "46%",
     z: 4,
   },
   {
@@ -64,6 +73,8 @@ const BRANDS = [
     rotate: -5,
     x: "18%",
     y: "48%",
+    mx: "2%",
+    my: "52%",
     z: 5,
   },
   {
@@ -76,6 +87,8 @@ const BRANDS = [
     rotate: 2,
     x: "40%",
     y: "56%",
+    mx: "32%",
+    my: "62%",
     z: 6,
   },
 ] as const;
@@ -97,13 +110,17 @@ function GiftCardTile({
 }) {
   return (
     <motion.div
-      className="absolute w-[108px] sm:w-[148px] md:w-[168px] lg:w-[186px]"
-      style={{
-        left: brand.x,
-        top: brand.y,
-        zIndex: brand.z,
-        rotate: `${brand.rotate}deg`,
-      }}
+      className="absolute left-[var(--gx-mx)] top-[var(--gx-my)] w-[108px] sm:left-[var(--gx-x)] sm:top-[var(--gx-y)] sm:w-[148px] md:w-[168px] lg:w-[186px]"
+      style={
+        {
+          zIndex: brand.z,
+          rotate: `${brand.rotate}deg`,
+          "--gx-x": brand.x,
+          "--gx-y": brand.y,
+          "--gx-mx": brand.mx,
+          "--gx-my": brand.my,
+        } as CSSProperties
+      }
       initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.92 }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.2 }}
@@ -208,7 +225,7 @@ export function GiftCards() {
             </div>
 
             {/* Fan of cards */}
-            <div className="relative min-h-[280px] overflow-hidden border-t border-white/8 bg-[radial-gradient(ellipse_at_60%_40%,rgba(19,220,102,0.14),transparent_55%)] sm:min-h-[360px] md:min-h-[420px] lg:min-h-[480px] lg:border-l lg:border-t-0">
+            <div className="relative min-h-[340px] overflow-hidden border-t border-white/8 bg-[radial-gradient(ellipse_at_60%_40%,rgba(19,220,102,0.14),transparent_55%)] sm:min-h-[360px] md:min-h-[420px] lg:min-h-[480px] lg:border-l lg:border-t-0">
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0 opacity-[0.18]"
@@ -218,6 +235,7 @@ export function GiftCards() {
                   backgroundSize: "18px 18px",
                 }}
               />
+              {/* Same card size as before; mobile uses wider mx/my so the fan isn’t clustered */}
               <div className="absolute inset-0 origin-center scale-[0.72] sm:scale-90 md:scale-95 lg:scale-100">
                 {BRANDS.map((brand, index) => (
                   <GiftCardTile
