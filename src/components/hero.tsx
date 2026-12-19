@@ -85,7 +85,7 @@ export function Hero() {
                 className="mt-4 max-w-[38ch] font-display text-[15px] leading-relaxed text-white/75 sm:mt-5 sm:text-base md:text-lg"
               >
                 One app for virtual accounts, bill payments, crypto buy/sell &amp;
-                swaps, and multi-currency transfers — with clear rates before you
+                swaps, and multi-currency transfers — all in one app with clear rates before you
                 confirm.
               </motion.p>
               <motion.div
